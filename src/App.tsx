@@ -7,6 +7,8 @@ import Home from './pages/Home'
 import Align from './pages/Align'
 import Connect from './pages/Connect'
 import Elevate from './pages/Elevate'
+import CustomerExperience from './pages/CustomerExperience'
+import { customerPath, customerTitle } from './data/customer'
 import Empower from './pages/Empower'
 import NotFound from './pages/NotFound'
 
@@ -14,11 +16,13 @@ export default function App() {
   const location = useLocation()
   const reduced = useReducedMotion()
   const firstKey = useRef(location.key)
-  const target = pillars.find((p) => location.pathname === `/${p.id}`)
+  const target = pillars.find((p) => location.pathname.split('/')[1] === p.id)
+  const customer = location.pathname === customerPath
 
   useEffect(() => {
     const pillar = pillars.find((p) => location.pathname === `/${p.id}`)
-    document.title = pillar ? `${pillar.name}: ${pillar.programme} | S.I.S.` : 'S.I.S. People Ecosystem'
+    if (location.pathname === customerPath) document.title = `${customerTitle} | S.I.S.`
+    else document.title = pillar ? `${pillar.name}: ${pillar.programme} | S.I.S.` : 'S.I.S. People Ecosystem'
   }, [location.pathname])
 
   return (
@@ -40,6 +44,7 @@ export default function App() {
             <Route path="/align" element={<Align />} />
             <Route path="/connect" element={<Connect />} />
             <Route path="/elevate" element={<Elevate />} />
+            <Route path={customerPath} element={<CustomerExperience />} />
             <Route path="/empower" element={<Empower />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
@@ -56,7 +61,7 @@ export default function App() {
           animate={{ x: ['-100%', '0%', '0%', '100%'] }}
           transition={{ duration: 1, times: [0, 0.38, 0.55, 1], ease: 'easeInOut' }}
         >
-          <span className="font-display text-5xl text-white italic">{target?.programme ?? 'People. Purpose. Progress.'}</span>
+          <span className="px-6 text-center font-display text-4xl text-white italic sm:text-5xl">{customer ? 'Customer Experience' : (target?.programme ?? 'People. Purpose. Progress.')}</span>
         </motion.div>
       )}
     </>

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, Search } from 'lucide-react'
 import PillarPage, { scrollToId } from '../components/PillarPage'
@@ -6,6 +7,7 @@ import LearnersHub from '../components/LearnersHub'
 import { Reveal, SectionHead } from '../components/ui'
 import { areas, formats, shelves } from '../data/elevate'
 import { pillarById } from '../data/pillars'
+import { customerIntro, customerPath, customerTitle, developmentAreas } from '../data/customer'
 
 const p = pillarById('elevate')
 
@@ -24,7 +26,7 @@ export default function Elevate() {
   return (
     <PillarPage
       id="elevate"
-      sections={[{ id: 'library', label: 'Learning library' }, { id: 'formats', label: 'Learning formats' }, { id: 'hub', label: 'Learners Hub' }]}
+      sections={[{ id: 'library', label: 'Learning library' }, { id: 'formats', label: 'Learning formats' }, { id: 'hub', label: 'Learners Hub' }, { id: 'crm', label: 'CRM programme' }]}
     >
       <section id="library" className="scroll-mt-32 bg-soft py-20">
         <div className="wrap">
@@ -124,6 +126,31 @@ export default function Elevate() {
       </section>
 
       <LearnersHub />
+
+      <section id="crm" className="scroll-mt-32 py-20">
+        <div className="wrap">
+          <Reveal>
+            <div className="grid gap-10 rounded-3xl p-8 sm:p-12 lg:grid-cols-[1.3fr_1fr] lg:items-center" style={{ background: p.tint }}>
+              <div>
+                <p className="eyebrow" style={{ color: p.accent }}>Also in Elevate</p>
+                <h2 className="mt-3 text-3xl font-medium sm:text-4xl">{customerTitle}</h2>
+                <p className="mt-4 leading-relaxed text-navy/80">{customerIntro}</p>
+                <Link to={customerPath} className="mt-8 inline-flex items-center gap-2 rounded-full bg-navy px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-teal">
+                  Open the CRM programme <ArrowRight size={16} />
+                </Link>
+              </div>
+              <ul className="grid grid-cols-4 gap-3">
+                {developmentAreas.map((a, i) => (
+                  <motion.li key={a.name} title={a.name} initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: i * 0.08, type: 'spring' }} className="flex aspect-square items-center justify-center rounded-2xl bg-white" style={{ color: p.accent }}>
+                    <a.icon size={28} strokeWidth={1.4} />
+                    <span className="sr-only">{a.name}</span>
+                  </motion.li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+        </div>
+      </section>
     </PillarPage>
   )
 }

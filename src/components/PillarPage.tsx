@@ -5,6 +5,7 @@ import { ArrowDown, ArrowLeft, ArrowRight, Check } from 'lucide-react'
 import { pillarById, pillars, type PillarId } from '../data/pillars'
 import { Reveal, SectionHead } from './ui'
 import { PillarArt } from './art'
+import TrackSwitch from './TrackSwitch'
 import { Constellation, Ripples, Tilt } from './motion'
 
 export const scrollToId = (id: string) => document.getElementById(id)?.scrollIntoView({ block: 'start' })
@@ -42,6 +43,8 @@ export default function PillarPage({ id, sections, children }: { id: PillarId; s
           </Tilt>
         </div>
       </section>
+
+      {id === 'elevate' && <TrackSwitch />}
 
       <nav aria-label={`${p.name} sections`} className="sticky top-18 z-30 border-b border-line bg-white/95 backdrop-blur-sm">
         <div className="wrap flex gap-1 overflow-x-auto py-2">
