@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --color-teal: #124b59;
+  --color-navy: #172f3c;
+  --color-soft: #f4f6f5;
+  --color-aqua: #dcebed;
+  --color-sage: #e6efe7;
+  --color-maroon: #a04450;
+  --color-beige: #efe5d9;
+  --color-mute: #536a74;
+  --color-line: #dbe3e3;
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-sans: "Manrope Variable", "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white font-sans text-navy antialiased;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-maroon);
+    outline-offset: 3px;
+  }
+}
+
+@utility wrap {
+  width: min(100% - 2.5rem, 74rem);
+  margin-inline: auto;
+}
+
+@utility eyebrow {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+@utility grid-paper {
+  background-image:
+    linear-gradient(to right, rgb(18 75 89 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(18 75 89 / 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.sweep {
+  animation: spin 9s linear infinite;
+}
+.ripple {
+  transform-origin: center;
+  transform-box: fill-box;
+  opacity: 0;
+  animation: ripple 8s ease-out infinite;
+}
+@keyframes ripple {
+  from { transform: scale(0.2); opacity: 0.28; }
+  to { transform: scale(1); opacity: 0; }
+}
+.drift {
+  animation: drift 14s ease-in-out infinite alternate;
+}
+.flow {
+  stroke-dasharray: 4 10;
+  animation: flow 2.4s linear infinite;
+}
+.spin-slow {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: spin 60s linear infinite;
+}
+@keyframes drift {
+  from { transform: translate3d(0, -10px, 0); }
+  to { transform: translate3d(0, 12px, 0); }
+}
+@keyframes flow {
+  to { stroke-dashoffset: -28; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .drift, .flow, .spin-slow, .sweep, .ripple { animation: none; }
+}
+
+@utility text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(18 75 89 / 0.45);
+}
