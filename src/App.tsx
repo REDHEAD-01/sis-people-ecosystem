@@ -22,7 +22,7 @@ export default function App() {
   useEffect(() => {
     const pillar = pillars.find((p) => location.pathname === `/${p.id}`)
     if (location.pathname === customerPath) document.title = `${customerTitle} | S.I.S.`
-    else document.title = pillar ? `${pillar.name}: ${pillar.programme} | S.I.S.` : 'S.I.S. People Ecosystem'
+    else document.title = pillar ? `${pillar.name}: ${pillar.programme} | S.I.S.` : 'NXG Talent Lab | S.I.S. People Ecosystem'
   }, [location.pathname])
 
   return (
@@ -61,7 +61,7 @@ export default function App() {
           animate={{ x: ['-100%', '0%', '0%', '100%'] }}
           transition={{ duration: 1, times: [0, 0.38, 0.55, 1], ease: 'easeInOut' }}
         >
-          <span className="px-6 text-center font-display text-4xl text-white italic sm:text-5xl">{customer ? 'Customer Experience' : (target?.programme ?? 'People. Purpose. Progress.')}</span>
+          <span className="px-6 text-center font-display text-4xl text-white italic sm:text-5xl">{customer ? 'Customer Experience' : (target?.programme ?? 'Beyond the workplace.')}</span>
         </motion.div>
       )}
     </>

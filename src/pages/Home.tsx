@@ -9,6 +9,7 @@ import { Constellation, CountUp, Ripples, ScrollBands, Tilt } from '../component
 import { initiatives } from '../data/connect'
 import { areas, formats } from '../data/elevate'
 import { phases } from '../data/align'
+import { ChapterRail, Introduction, Philosophy } from '../components/Story'
 import { scrollToId } from '../components/PillarPage'
 
 const purpose = [
@@ -27,7 +28,7 @@ const figures = [
 
 const bands: [string[], string[]] = [
   ['Align', 'Connect', 'Elevate', 'Empower'],
-  ['People', 'Purpose', 'Progress', 'People', 'Purpose', 'Progress'],
+  ['Connect people', 'Strengthen capabilities', 'Inspire growth'],
 ]
 
 const journey = [
@@ -48,40 +49,48 @@ export default function Home() {
 
   return (
     <>
-      <section ref={hero} className="relative flex min-h-[calc(100svh-4.5rem)] items-center overflow-hidden bg-soft">
+      <ChapterRail />
+      <Introduction />
+      <Philosophy />
+
+      <section id="create" ref={hero} className="relative flex min-h-[calc(100svh-4.5rem)] scroll-mt-18 items-center overflow-hidden bg-soft">
         <div className="grid-paper absolute inset-0" />
         <Constellation />
-        <div className="wrap relative grid items-center gap-10 py-14 lg:grid-cols-[1.05fr_1fr]">
+        <div className="wrap relative grid items-center gap-10 py-20 lg:grid-cols-[1.2fr_1fr]">
           <motion.div style={{ y: textY }}>
-            <p className="eyebrow text-maroon">S.I.S. People Ecosystem</p>
-            <h1 className="mt-6 text-6xl leading-[0.98] font-medium sm:text-7xl xl:text-8xl">
-              {['People.', 'Purpose.', 'Progress.'].map((word, i) => (
-                <motion.span
-                  key={word}
-                  className={`block ${i === 1 ? 'text-teal italic' : ''}`}
-                  initial={{ opacity: 0, y: 40 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.15 + i * 0.18, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  {word}
-                </motion.span>
-              ))}
-            </h1>
-            <p className="mt-7 max-w-lg text-lg leading-relaxed text-mute">
-              A connected people ecosystem designed to align perspectives, inspire collaboration, nurture growth and empower leadership.
-            </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <button onClick={() => scrollToId('pillars')} className="group inline-flex items-center gap-3 rounded-full bg-navy px-7 py-4 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-teal">
-                Explore the Ecosystem <ArrowDown size={16} className="transition group-hover:translate-y-1" />
-              </button>
-              <button onClick={() => scrollToId('purpose')} className="rounded-full border border-navy/25 px-7 py-4 text-sm font-bold transition hover:border-navy hover:bg-white">
-                Our shared purpose
-              </button>
-            </div>
+            <Reveal>
+              <img src={`${import.meta.env.BASE_URL}sis-logo.png`} alt="S.I.S." width={129} height={64} className="h-16 w-auto" />
+              <p className="eyebrow mt-6 text-maroon">S.I.S. People Ecosystem</p>
+              <h2 className="mt-5 text-4xl leading-[1.05] font-medium uppercase sm:text-6xl">
+                Beyond the workplace. <span className="text-teal italic">Into the experience.</span>
+              </h2>
+              <p className="mt-6 max-w-xl font-display text-xl leading-snug sm:text-2xl">
+                Creating meaningful workplace experiences that connect people, strengthen capabilities and inspire collective growth.
+              </p>
+              <div className="mt-6 max-w-xl space-y-4 leading-relaxed text-mute">
+                <p>The workplace is more than a place where work gets done. It is where people interact, learn, collaborate, contribute and develop.</p>
+                <p>The S.I.S. People Ecosystem brings together four interconnected development journeys to shape a more meaningful employee experience.</p>
+                <p>From organisational alignment and employee engagement to continuous learning and leadership development, each journey is designed to make workplace experiences more purposeful and impactful.</p>
+              </div>
+              <div className="mt-9 flex flex-wrap gap-3">
+                <button onClick={() => scrollToId('pillars')} className="group inline-flex items-center gap-3 rounded-full bg-navy px-7 py-4 text-sm font-bold text-white uppercase transition hover:-translate-y-0.5 hover:bg-teal">
+                  Explore the ecosystem <ArrowDown size={16} className="transition group-hover:translate-y-1" />
+                </button>
+                <button onClick={() => scrollToId('approach')} className="rounded-full border border-navy/25 px-7 py-4 text-sm font-bold uppercase transition hover:border-navy hover:bg-white">
+                  Discover our approach
+                </button>
+              </div>
+            </Reveal>
           </motion.div>
           <motion.div style={{ y: artY, scale: artScale }} className="flex justify-center"><EcosystemNetwork /></motion.div>
         </div>
       </section>
+
+      <div className="bg-teal py-12 text-white">
+        <Reveal className="wrap text-center">
+          <p className="font-display text-2xl leading-snug uppercase sm:text-3xl">Four journeys. One connected workplace experience.</p>
+        </Reveal>
+      </div>
 
       <section aria-label="The ecosystem in numbers" className="border-b border-line">
         <dl className="wrap grid grid-cols-2 gap-y-8 py-10 sm:grid-cols-3 lg:grid-cols-5">
@@ -94,30 +103,6 @@ export default function Home() {
         </dl>
       </section>
 
-      <section id="purpose" className="scroll-mt-20 py-24">
-        <div className="wrap">
-          <SectionHead eyebrow="Our shared purpose" title="One direction for every person’s development" />
-          <div className="grid gap-10 md:grid-cols-3">
-            {purpose.map((item, i) => (
-              <Reveal key={item.title} delay={i * 0.12}>
-                <div className="group h-full border-t-2 border-navy pt-6">
-                  <item.icon size={30} strokeWidth={1.4} className="text-teal transition group-hover:-translate-y-1" />
-                  <h3 className="mt-5 text-2xl leading-snug font-medium">{item.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-mute">{item.text}</p>
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {item.links.map((n) => (
-                      <Link key={n} to={`/${pillars[n].id}`} className="rounded-full px-3 py-1.5 text-xs font-bold transition hover:-translate-y-0.5" style={{ background: pillars[n].tint, color: pillars[n].accent }}>
-                        {pillars[n].name}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <div className="flex justify-center" aria-hidden>
         <motion.div initial={{ scaleY: 0 }} whileInView={{ scaleY: 1 }} viewport={{ once: true }} transition={{ duration: 1 }} className="h-24 w-px origin-top bg-teal" />
       </div>
@@ -126,7 +111,7 @@ export default function Home() {
 
       <section id="pillars" className="scroll-mt-20 py-20">
         <div className="wrap">
-          <SectionHead eyebrow="The ecosystem" title="Four pillars, one connected experience" text="Each pillar stands on its own and feeds the next. Choose one to explore its programme in detail." />
+          <SectionHead eyebrow="The ecosystem" title="Four interconnected pillars" text="Each journey stands on its own and feeds the next. Choose one to explore its programme in detail." />
           <div className="grid gap-6 md:grid-cols-2">
             {pillars.map((p, i) => (
               <Reveal key={p.id} delay={(i % 2) * 0.12}>
@@ -155,7 +140,31 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-navy py-24 text-white">
+      <section id="purpose" className="scroll-mt-20 py-24">
+        <div className="wrap">
+          <SectionHead eyebrow="Our shared purpose" title="One direction for every person’s development" />
+          <div className="grid gap-10 md:grid-cols-3">
+            {purpose.map((item, i) => (
+              <Reveal key={item.title} delay={i * 0.12}>
+                <div className="group h-full border-t-2 border-navy pt-6">
+                  <item.icon size={30} strokeWidth={1.4} className="text-teal transition group-hover:-translate-y-1" />
+                  <h3 className="mt-5 text-2xl leading-snug font-medium">{item.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-mute">{item.text}</p>
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {item.links.map((n) => (
+                      <Link key={n} to={`/${pillars[n].id}`} className="rounded-full px-3 py-1.5 text-xs font-bold transition hover:-translate-y-0.5" style={{ background: pillars[n].tint, color: pillars[n].accent }}>
+                        {pillars[n].name}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="approach" className="relative scroll-mt-18 overflow-hidden bg-navy py-24 text-white">
         <Ripples className="-top-40 -right-40 h-[40rem] w-[40rem] text-aqua" />
         <div className="wrap relative">
           <SectionHead eyebrow="How it connects" title="A continuous cycle of development" text="Follow one person through the ecosystem." light />

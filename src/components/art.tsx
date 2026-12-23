@@ -56,10 +56,10 @@ export function EcosystemNetwork() {
       ))}
       <motion.circle cx="280" cy="280" r="84" fill="#172f3c" animate={{ fill: current ? current.accent : '#172f3c' }} />
       <text x="280" y="272" textAnchor="middle" fill="#fff" fontSize="24" className="font-display">
-        {current ? current.name : 'People'}
+        {current ? current.name : 'S.I.S.'}
       </text>
       <text x="280" y="298" textAnchor="middle" fill="#dcebed" fontSize="10" letterSpacing="2" fontWeight="700">
-        {current ? current.programme.toUpperCase() : 'PURPOSE · PROGRESS'}
+        {current ? current.programme.toUpperCase() : 'PEOPLE ECOSYSTEM'}
       </text>
       {!reduced && (
         <circle r="5" fill="#124b59">

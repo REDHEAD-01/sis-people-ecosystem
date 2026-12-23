@@ -79,8 +79,9 @@ export function Footer() {
       <div className="wrap grid gap-10 py-14 md:grid-cols-[1.4fr_2fr]">
         <div>
           <img src={logo} alt="S.I.S." width={113} height={56} className="h-14 w-auto" />
-          <p className="mt-4 font-display text-xl text-teal">People. Purpose. Progress.</p>
-          <p className="mt-2 max-w-sm text-sm text-mute">A connected people ecosystem for a stronger S.I.S.</p>
+          <p className="mt-4 font-display text-xl text-teal">Beyond the workplace. Into the experience.</p>
+          <p className="mt-2 max-w-sm text-sm text-mute">Four journeys. One connected workplace experience.</p>
+          <img src={`${import.meta.env.BASE_URL}nxg-logo.png`} alt="NXG Talent Lab" className="mt-8 h-auto w-44" />
         </div>
         <ul className="grid gap-x-6 gap-y-5 sm:grid-cols-2">
           {pillars.map((p) => (
